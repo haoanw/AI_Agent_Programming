@@ -1,10 +1,10 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.16)
 
 project(QtCalculator)
 
-set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
 
-find_package(Qt5 COMPONENTS Widgets REQUIRED)
+find_package(Qt6 COMPONENTS Widgets REQUIRED)
 
 set(SOURCES
     src/main.cpp
@@ -19,9 +19,10 @@ set(UI_FILES
     src/calculator.ui
 )
 
-qt5_wrap_ui(UI_HEADERS ${UI_FILES})
-qt5_wrap_cpp(MOC_HEADERS ${HEADERS})
+# Use CMake's automatic moc/uic handling with Qt6
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTOUIC ON)
 
-add_executable(QtCalculator ${SOURCES} ${HEADERS} ${UI_HEADERS} ${MOC_HEADERS})
+add_executable(QtCalculator ${SOURCES} ${HEADERS} ${UI_FILES})
 
-target_link_libraries(QtCalculator Qt5::Widgets)
+target_link_libraries(QtCalculator PRIVATE Qt6::Widgets)
